@@ -1,0 +1,12 @@
+---
+- name: wsl.conf設定
+  ansible.builtin.blockinfile:
+    path: /etc/wsl.conf
+    create: yes
+    mode: "0644"
+    block: |
+      [user]
+      default={{ app_user_name }}
+
+      [network]
+      hostname={{ wsl_instance_name }}
